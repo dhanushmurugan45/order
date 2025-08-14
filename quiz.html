@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Level 2 - Dangerous Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="danger-theme">
+  <div class="container">
+    <h1>⚠️ Correct aah Order Pannu ⚠️</h1>
+    <p>Drag the correct 5 answers into the drop area. Only 5 allowed! <br>
+    (Tip: Click a dropped tile to remove it)</p>
+
+    <div id="options" class="options">
+      <!-- Correct answers -->
+      <div class="tile" draggable="true">lesbo matter</div>
+      <div class="tile" draggable="true">un love</div>
+      <div class="tile" draggable="true">harshitha luv</div>
+      <div class="tile" draggable="true">veda matter</div>
+      <div class="tile" draggable="true">pavithra problem</div>
+      <!-- Confusion answers -->
+      <div class="tile" draggable="true">bunk pannathu</div>
+      <div class="tile" draggable="true">p*rn story</div>
+      <div class="tile" draggable="true">unga anna story</div>
+      <div class="tile" draggable="true">ne oruthuna stock panathu</div>
+      <div class="tile" draggable="true">unnoda first kiss</div>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+      <p>Drop here</p>
+    </div>
+
+    <button id="submitAnswers">Submit Answers</button>
+    <p id="quizMessage"></p>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const tiles = document.querySelectorAll(".tile");
+
+    // Drag start
+    tiles.forEach(tile => {
+      tile.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("text/plain", tile.textContent);
+      });
+    });
+
+    // Allow drop
+    dropZone.addEventListener("dragover", e => {
+      e.preventDefault();
+    });
+
+    // Drop event
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      if (dropZone.querySelectorAll(".tile").length >= 5) return;
+      let data = e.dataTransfer.getData("text/plain");
+      let newTile = document.createElement("div");
+      newTile.className = "tile";
+      newTile.textContent = data;
+      // Click to remove before submit
+      newTile.addEventListener("click", () => {
+        dropZone.removeChild(newTile);
+      });
+      dropZone.appendChild(newTile);
+    });
+  </script>
+</body>
+</html>

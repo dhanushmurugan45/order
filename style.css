@@ -1,0 +1,62 @@
+body.danger-theme {
+  background-color: #000;
+  color: #ff0000;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+input, button {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+input {
+  background: #111;
+  color: #ff0000;
+  border: 1px solid red;
+  box-shadow: 0 0 10px red;
+}
+
+button {
+  background: red;
+  color: black;
+  cursor: pointer;
+  box-shadow: 0 0 15px red;
+}
+
+button:hover {
+  background: darkred;
+}
+
+.options, .drop-zone {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 10px;
+  border: 2px dashed red;
+  min-height: 100px;
+  max-width: 600px;
+  box-shadow: 0 0 20px red;
+}
+
+.tile {
+  background: black;
+  color: red;
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid red;
+  cursor: grab;
+  box-shadow: 0 0 10px red;
+}
+
+.tile:active {
+  cursor: grabbing;
+}
